@@ -1,0 +1,55 @@
+<!DOCTYPE html><!--告诉浏览器此界面为html5界面-->
+<html lang="zh-CN"><!--整个页面的开始，zh-CN表示中文界面-->
+<head><!--head里面表示的是页面设置，并不是用户看到的主要内容-->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowLite</title>
+  <link rel="stylesheet" href="style.css" /><!--将style.css加载进来，使页面有样式，即这个按钮长什么样子，这些东西长什么样子-->
+</head>
+<body><!--body里面才是页面真正显示的内容-->
+  <div class="app"><!--div是一个通用容器，这里的app即为整个页面的额总容器-->
+    <!-- 左侧工具栏 -->
+    <aside class="sidebar left-panel"><!--aside可以理解为侧边区域-->
+      <h2>组件工具栏</h2><!--一个标题-->
+      <div class="tool-hint">先点左侧组件，再点画布空白处创建节点</div>
+      <div class="tool-item" data-node-type="start">圆角矩形节点</div><!--三个工具项，这里为三个按钮-->
+      <div class="tool-item" data-node-type="process">矩形节点</div><!-- data-node-type="process"为自定义属性，给每个工具项标记它到底代表哪种节点类型 -->
+      <div class="tool-item" data-node-type="decision">菱形节点</div>
+      <!--class为一个元素的类别名 tool-item表示这是一个工具项，css可以给所有tool-item同意设置样式，class适合给一批类似的元素共用一个样式 -->
+    </aside>
+
+    <!-- 中间画布区域 -->
+    <main class="canvas-panel"><!--main表示页面的主要内容区域，即中央画布核心区域，里面又细分为两部分-->
+      <div class="toolbar"><!--上方按钮-->
+        <button id="btnSave">保存 JSON</button>
+        <button id="btnOpen">打开 JSON</button>
+        <button id="btnValidate">校验流程</button>
+        <button id="btnExport">导出 PNG</button>
+        <button id="btnUndo">撤销</button>
+        <button id="btnRedo">重做</button>
+        <input type="file" id="fileInput" accept=".json,application/json" hidden />
+        <!--一个元素的唯一名字，js经常通过一个id精确的找到一个元素，id适合唯一元素专属 -->
+      </div>
+
+      <div class="canvas-wrapper" id="canvasWrapper"><!--下方画布区域 canvas-wrapper为外层容器，控制canvas占多大的区域-->
+        <canvas id="flowCanvas"></canvas><!--真正绘图的区域，并不是整个网页都可以画图，而是只有canvas这个区域可以让js画图-->
+      </div>
+    </main>
+
+    <!-- 右侧属性面板 -->
+    <aside class="sidebar right-panel">
+      <h2>属性面板</h2><!--一个标题-->
+      <div class="property-group">
+        <label>文字</label>
+        <input type="text" id="nodeText" placeholder="请输入节点文字" />
+      </div>
+      <div class="property-group">
+        <label>颜色</label>
+        <input type="color" id="nodeColor" value="#4A90E2" />
+      </div>
+    </aside>
+  </div>
+
+  <script src="main.js"></script><!--将main.js加载进来，让页面有行为逻辑，即按下按钮之后要干嘛，这些东西会发生什么-->
+</body>
+</html>
